@@ -50,6 +50,15 @@ Chaque agent IA intervenant sur ce projet (depuis n'importe quel PC ou outil) do
 
 ## Historique des Interventions IA
 
+### [2026-11-30 09:20] · Antigravity (Gemini 4 Neon)
+- **Branche :** `feat/rewire-v04-flywheels-and-ep2`
+- **Objectif de la session :** Intégrer officiellement le gagnant du Vote Épisode 1 (**Option B : Volants d'inertie**) dans **REWIRE v0.4**, publier le **Devlog #8**, ouvrir le **Vote Épisode 2 en triple choix (A / B / C)** (plus facile à commenter que les propositions ouvertes) et générer les Reels Épisode 2 avec voix off ElevenLabs synchronisée.
+- **Ce qui a été fait :**
+  - `src/rewire/` (`content.ts`, `sim.ts`, `render.ts`, `main.ts`) + `src/components/RewireApp.astro` : passage en `v0.4`, **Volants d'inertie** actifs par défaut avec rotor animé sur Canvas 2D.
+  - `src/pages/jeux/rewire.astro` + `src/pages/jouer/rewire.astro` + `src/content/devlogs/rewire-v0-4-volants-inertie-carte-evolutive.md` (Devlog #8) : résultat du vote Ép. 1 + ouverture du Vote Ép. 2 (**A : Lignes souterraines**, **B : Géothermie 24h/24**, **C : Orages magnétiques**).
+  - `scripts/build-rewire-reel.mjs` + `social/rewire/episodes.json` : ajout de la scène `vote_abc` et rendu des Reels Ép. 2 (`rewire-ep02-volants-vote-abc-9x16.mp4` et `-youtube.mp4`) avec voix off ElevenLabs.
+- **Vérifications exécutées :** `npm run game:check`, `npm run build` (21 pages), `npm run audit:seo` (0 erreur, 0 avertissement).
+
 ### [2026-11-27 09:36] · Antigravity (Gemini 4 Neon)
 - **Branche :** `feat/rewire-v03-expanding-world`
 - **Objectif de la session :** Refonte totale de **REWIRE en v0.3** : monde persistant qui **s'agrandit au fil de la progression (`7×7 → 11×11 → 15×15 → 19×19 → 23×23`)** et vraie difficulté stratégique (impossible à terminer en 1 min).
