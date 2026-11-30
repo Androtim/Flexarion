@@ -1,6 +1,6 @@
 // REWIRE v0.3 : refonte totale — carte qui s'agrandit (7×7 → 23×23), physique de flux/goulots, dynamo à surchauffe.
 
-export const REWIRE_VERSION = "0.3";
+export const REWIRE_VERSION = "0.4";
 
 export const WORLD_SIZE = 23;
 export const WORLD_CENTER = 11;
@@ -37,7 +37,7 @@ export const TOOLS: ToolDef[] = [
   { id: "cable", name: "Câble HT", baseCost: 3, growth: 1.0, help: "Capacité 18 MW par fil : au-delà, le câble sature et perd l'excédent !" },
   { id: "solar", name: "Solaire", baseCost: 22, growth: 1.26, help: "10 MW de jour (+60 % dalle dorée, −40 % sous smog fossile)." },
   { id: "wind", name: "Éolienne", baseCost: 30, growth: 1.26, help: "9 MW variable (+60 % couloir vent, −35 % par éolienne collée)." },
-  { id: "battery", name: "Batterie", baseCost: 35, growth: 1.24, help: "Stocke 45 MWh (14 MW max) pour survivre à la nuit et aux pics." },
+  { id: "battery", name: "Volant d'inertie", baseCost: 35, growth: 1.24, help: "Élu Ép. 1 ! Stocke 45 MWh, absorbe les pics et stabilise le 50 Hz." },
   { id: "substation", name: "Poste HT", baseCost: 55, growth: 1.3, help: "+35 % aux sources voisines et double la capacité des câbles adjacents." },
   { id: "convert", name: "Reconvertir", baseCost: 120, growth: 2.0, help: "Coupe une centrale brutaliste (120 / 240 / 480 cr…) et supprime son smog." },
   { id: "erase", name: "Retirer", baseCost: 0, growth: 1.0, help: "Supprime un câble ou bâtiment (rembourse 50 % du coût de base)." },

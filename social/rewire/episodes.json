@@ -57,5 +57,65 @@
         "narration": "REWIRE, par Flexarion."
       }
     ]
+  },
+  {
+    "id": 2,
+    "slug": "ep02-volants-vote-abc",
+    "title": "REWIRE Ep. 2 : Volants d'inertie intégrés + Vote A, B ou C !",
+    "duration": 38,
+    "scenes": [
+      {
+        "type": "winner_feature",
+        "start": 0,
+        "end": 9,
+        "lines": ["Vous avez voté B !", "C'est dans le jeu."],
+        "sub": "REWIRE v0.4 · Épisode 2",
+        "badge": "GAGNANT ÉPISODE 1",
+        "ideaTitle": "Volants d'inertie",
+        "ideaDetail": "Absorbent les pics et stabilisent le 50 Hz",
+        "credit": "Élu par vos commentaires · Actif dans REWIRE v0.4",
+        "narration": "Vous avez voté B dans l'épisode un ! Les volants d'inertie géants sont officiellement ajoutés dans REWIRE pour absorber les pics de charge et stabiliser le réseau."
+      },
+      {
+        "type": "grid_stabilize",
+        "start": 9,
+        "end": 18,
+        "lines": ["Carte évolutive", "7×7 → 23×23"],
+        "sub": "Jouable gratuitement sur flexarion.alwaysdata.net",
+        "narration": "On a aussi sorti le premier prototype jouable gratuitement dans votre navigateur : la carte s'agrandit au fil de votre progression, avec de vrais goulots de câbles à optimiser."
+      },
+      {
+        "type": "vote_abc",
+        "start": 18,
+        "end": 34,
+        "lines": ["Vote Épisode 2 :", "A, B ou C ?"],
+        "sub": "Écrivez juste une lettre en commentaire",
+        "optionA": {
+          "label": "OPTION A",
+          "title": "Lignes souterraines",
+          "detail": "Traversent les gravats, résistent aux tempêtes"
+        },
+        "optionB": {
+          "label": "OPTION B",
+          "title": "Géothermie 24h/24",
+          "detail": "Énergie verte constante jour et nuit"
+        },
+        "optionC": {
+          "label": "OPTION C",
+          "title": "Orages magnétiques",
+          "detail": "Nouvel événement qui menace vos câbles"
+        },
+        "narration": "Maintenant, à vous de voter pour la prochaine mise à jour ! A : des lignes souterraines blindées qui traversent les gravats. B : de la géothermie profonde qui produit vingt-quatre heures sur vingt-quatre. Ou C : des orages magnétiques qui menacent de griller vos câbles. Dites A, B ou C en commentaire !"
+      },
+      {
+        "type": "end_card",
+        "start": 34,
+        "end": 38,
+        "title": "REWIRE v0.4",
+        "sub": "Testez le jeu gratuitement !",
+        "url": "flexarion.alwaysdata.net/jouer/rewire/",
+        "narration": "Testez REWIRE gratuitement sur le site de Flexarion."
+      }
+    ]
   }
 ]

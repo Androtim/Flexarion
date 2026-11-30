@@ -281,11 +281,33 @@ export function renderRewire(
         ctx.strokeStyle = s.modifiers.flywheels ? "#F0A43A" : "#2AD4A5";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(px + cellSize * 0.18, py + cellSize * 0.18, cellSize * 0.64, cellSize * 0.64, 5);
+        ctx.roundRect(px + cellSize * 0.16, py + cellSize * 0.16, cellSize * 0.68, cellSize * 0.68, 6);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = "#2AD4A5";
-        ctx.fillRect(px + cellSize * 0.26, py + cellSize * 0.36, cellSize * 0.48 * fillRatio, cellSize * 0.28);
+        if (s.modifiers.flywheels) {
+          // Rotor de volant d'inertie en rotation (Gagnant du Vote Ép. 1)
+          const r = cellSize * 0.24;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(animT * (2.5 + fillRatio * 7));
+          ctx.strokeStyle = fillRatio > 0.1 ? "#2AD4A5" : "#8FA3AD";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.moveTo(-r, 0);
+          ctx.lineTo(r, 0);
+          ctx.moveTo(0, -r);
+          ctx.lineTo(0, r);
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = "#F0A43A";
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(2.5, cellSize * 0.07), 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "#2AD4A5";
+          ctx.fillRect(px + cellSize * 0.26, py + cellSize * 0.36, cellSize * 0.48 * fillRatio, cellSize * 0.28);
+        }
       } else if (kind === "substation") {
         ctx.fillStyle = "#1E303A";
         ctx.strokeStyle = "#F0A43A";

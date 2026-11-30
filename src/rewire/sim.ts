@@ -98,7 +98,7 @@ export function unlockedBounds(zone: number): { min: number; max: number; span: 
   return { min: WORLD_CENTER - r, max: WORLD_CENTER + r, span: r * 2 + 1 };
 }
 
-export function newRewireGame(seed: number, modifiers: Modifiers = { gravityTowers: true, flywheels: false }): RewireState {
+export function newRewireGame(seed: number, modifiers: Modifiers = { gravityTowers: false, flywheels: true }): RewireState {
   const world = generateRewireWorld(seed);
   const total = WORLD_SIZE * WORLD_SIZE;
   const cells: CellKind[] = new Array(total).fill("empty");
