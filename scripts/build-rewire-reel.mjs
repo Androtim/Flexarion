@@ -295,6 +295,34 @@ function sceneVoteAB(t, scene) {
   `;
 }
 
+function sceneVoteABC(t, scene) {
+  const oA = prog(t, scene.start + 0.3, scene.start + 0.9);
+  const oB = prog(t, scene.start + 1.1, scene.start + 1.7);
+  const oC = prog(t, scene.start + 1.9, scene.start + 2.5);
+  return `
+    <rect width="${W}" height="${H}" fill="#13262E"/>
+    ${captionBlock(scene.lines, { t, start: scene.start, end: scene.end, y: 290, size: 74, sub: scene.sub })}
+    <g opacity="${oA}">
+      <rect x="85" y="555" width="910" height="330" rx="26" fill="#1C313B" stroke="#F0A43A" stroke-width="6"/>
+      ${textPath(fonts.sans, scene.optionA.label, { x: 140, y: 635, size: 36, fill: "#F0A43A" }).svg}
+      ${textPath(fonts.display, scene.optionA.title, { x: 140, y: 725, size: 58, fill: C.limestone }).svg}
+      ${textPath(fonts.sans, scene.optionA.detail, { x: 140, y: 805, size: 36, fill: C.soft }).svg}
+    </g>
+    <g opacity="${oB}">
+      <rect x="85" y="930" width="910" height="330" rx="26" fill="#1C313B" stroke="#2AD4A5" stroke-width="6"/>
+      ${textPath(fonts.sans, scene.optionB.label, { x: 140, y: 1010, size: 36, fill: "#2AD4A5" }).svg}
+      ${textPath(fonts.display, scene.optionB.title, { x: 140, y: 1100, size: 58, fill: C.limestone }).svg}
+      ${textPath(fonts.sans, scene.optionB.detail, { x: 140, y: 1180, size: 36, fill: C.soft }).svg}
+    </g>
+    <g opacity="${oC}">
+      <rect x="85" y="1305" width="910" height="330" rx="26" fill="#1C313B" stroke="#FF6B5B" stroke-width="6"/>
+      ${textPath(fonts.sans, scene.optionC.label, { x: 140, y: 1385, size: 36, fill: "#FF6B5B" }).svg}
+      ${textPath(fonts.display, scene.optionC.title, { x: 140, y: 1475, size: 58, fill: C.limestone }).svg}
+      ${textPath(fonts.sans, scene.optionC.detail, { x: 140, y: 1555, size: 36, fill: C.soft }).svg}
+    </g>
+  `;
+}
+
 function sceneWinnerFeature(t, scene) {
   const o = prog(t, scene.start + 0.3, scene.start + 0.9);
   return `
@@ -348,6 +376,7 @@ function renderFrame(t) {
   else if (scene.type === "split_concept") body = sceneSplitConcept(t, scene);
   else if (scene.type === "grid_stabilize") body = sceneGridStabilize(t, scene);
   else if (scene.type === "vote_ab") body = sceneVoteAB(t, scene);
+  else if (scene.type === "vote_abc") body = sceneVoteABC(t, scene);
   else if (scene.type === "winner_feature") body = sceneWinnerFeature(t, scene);
   else if (scene.type === "top_comment_cta") body = sceneTopCommentCta(t, scene);
   else body = sceneEndCard(t, scene);

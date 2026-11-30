@@ -24,7 +24,7 @@ export function bootRewire(root: HTMLElement): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const mods: Modifiers = { gravityTowers: true, flywheels: false };
+  const mods: Modifiers = { gravityTowers: false, flywheels: true };
   let seed = Math.floor(Date.now() % 100000);
   let state: RewireState = newRewireGame(seed, mods);
   let activeTool: ToolId = "cable";
