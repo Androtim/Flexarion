@@ -1,0 +1,65 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/dm-sans";
+import "../../styles/global.css";
+import RewireApp from "../../components/RewireApp.astro";
+import { REWIRE_VERSION } from "../../rewire/content";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REWIRE : jeu indé écologique | Flexarion</title>
+    <meta
+      name="description"
+      content="Version embarquée (itch.io / Game Jolt) de REWIRE par Flexarion Studio, jeu indépendant écologique futuriste."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        name: "REWIRE",
+        softwareVersion: REWIRE_VERSION,
+        url: "https://flexarion.alwaysdata.net/jouer/rewire/",
+        isAccessibleForFree: true,
+        inLanguage: "fr",
+      })}
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #13262e;
+        color: #efe6d2;
+      }
+      .embed-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0.75rem;
+      }
+      .embed-foot {
+        margin: 0.6rem 0 0;
+        font-size: 0.82rem;
+        color: #9cb3ba;
+        text-align: center;
+      }
+      .embed-foot a {
+        color: #2ad4a5;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="embed-wrap">
+      <h1 class="sr-only">REWIRE : jeu indépendant écologique par Flexarion</h1>
+      <RewireApp />
+      <p class="embed-foot">
+        REWIRE version {REWIRE_VERSION} · Jeu indépendant écologique futuriste par
+        <a href="https://flexarion.alwaysdata.net/jeux/rewire/" target="_blank" rel="noopener noreferrer">Flexarion (Aix-en-Provence)</a>.
+      </p>
+    </main>
+  </body>
+</html>
