@@ -12,6 +12,7 @@ export const STUDIO = {
   itch: "https://flexarion-studio.itch.io/",
   gamejolt: "https://gamejolt.com/games/veridia/1120816",
   tiktok: "https://www.tiktok.com/@flexarion_studio",
+  wikipedia: "https://fr.wikipedia.org/wiki/Flexarion",
   xHandle: "@FlexarionStudio",
   instagramHandle: "@flexarion",
   instagramBackupHandle: "@flexarion.official",
@@ -76,7 +77,16 @@ export function buildOrganizationSchema(siteOrigin: string) {
       "Aix-en-Provence",
       "Transition énergétique",
     ],
-    sameAs: [STUDIO.instagramMain, STUDIO.youtube, STUDIO.x, STUDIO.tiktok, STUDIO.itch, STUDIO.gamejolt, STUDIO.githubRepo],
+    sameAs: [
+      STUDIO.wikipedia,
+      STUDIO.instagramMain,
+      STUDIO.youtube,
+      STUDIO.x,
+      STUDIO.tiktok,
+      STUDIO.itch,
+      STUDIO.gamejolt,
+      STUDIO.githubRepo,
+    ],
   };
 }
 
