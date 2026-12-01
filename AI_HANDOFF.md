@@ -50,6 +50,17 @@ Chaque agent IA intervenant sur ce projet (depuis n'importe quel PC ou outil) do
 
 ## Historique des Interventions IA
 
+### [2026-12-01 13:50] · Antigravity (Gemini 4 Neon)
+- **Branche :** `feat/seo-longtail-and-rewire-itch`
+- **Objectif de la session :** Optimiser tout le silo SEO pour les 5 mots-clés cibles du cours (*environnement, indé, Aix-en-Provence, futuriste, écologie* et leurs combinaisons longue traîne) tout en protégeant la position 8–9 sur « flexarion », publier le **Devlog #9** pilier, corriger le titre du Devlog #8, et préparer le **kit + zip jouable REWIRE v0.4** pour itch.io / Game Jolt.
+- **Décisions utilisateur :** pas de sollicitation des professeurs pour des backlinks ; Reel Ép. 2 déjà posté ; Wikipédia bloqué côté compte de l'ami (à diagnostiquer).
+- **Ce qui a été fait :**
+  - Silo SEO longue traîne (`src/data/site.ts`, `index.astro`, `studio.astro`, `jeux/veridia-2140.astro`, `jeux/rewire.astro`, `jouer.astro`, `jouer/rewire.astro`, `devlogs/index.astro`) : 1 page = 1 combinaison longue traîne, `keywords` dans `VideoGame`, `knowsAbout` enrichi dans `Organization`.
+  - `src/content/devlogs/rewire-v0-4-volants-inertie-carte-evolutive.md` : titre raccourci à 64 car. (0 avertissement SEO).
+  - `src/content/devlogs/jeux-independants-ecologie-environnement-futuriste-aix.md` (Devlog #9) : article pilier reliant les 5 mots-clés et les 2 jeux gratuits.
+  - `src/pages/jouer/rewire-embed.astro`, `astro.config.mjs`, `scripts/build-rewire-itch.mjs`, `package.json`, `social/itch/rewire-README.md` : archive standalone `social/itch/rewire-web-v0.4.zip` + kit itch.io/Game Jolt.
+- **Vérifications exécutées :** `npm run game:check`, `npm run build`, `npm run audit:seo` (0 erreur, 0 avertissement), `npm run rewire:itch:build`.
+
 ### [2026-11-30 09:20] · Antigravity (Gemini 4 Neon)
 - **Branche :** `feat/rewire-v04-flywheels-and-ep2`
 - **Objectif de la session :** Intégrer officiellement le gagnant du Vote Épisode 1 (**Option B : Volants d'inertie**) dans **REWIRE v0.4**, publier le **Devlog #8**, ouvrir le **Vote Épisode 2 en triple choix (A / B / C)** (plus facile à commenter que les propositions ouvertes) et générer les Reels Épisode 2 avec voix off ElevenLabs synchronisée.
