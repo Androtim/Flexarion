@@ -50,6 +50,16 @@ Chaque agent IA intervenant sur ce projet (depuis n'importe quel PC ou outil) do
 
 ## Historique des Interventions IA
 
+### [2026-12-01 14:12] · Antigravity (Gemini 4 Neon)
+- **Branche :** `feat/seo-longtail-and-rewire-itch`
+- **Objectif de la session :** Finaliser tous les livrables documentaires et de soutenance TD4 autorisés à l'IA (en laissant la synthèse réflexive 100 % humaine) à partir des données réelles Search Console du 01/12.
+- **Ce qui a été fait :**
+  - `docs/plan-communication.md` : mis à jour intégralement (vrais noms/rôles de l'équipe, *Veridia 2140* v0.4 + *REWIRE* v0.4 gratuits navigateur, 9 devlogs, architecture silo actuelle, résultats Search Console au 01/12, stratégie SMO/CM multi-plateformes).
+  - `docs/journal-usage-ia.md` : complété avec toutes les entrées factuelles du 23/11 au 01/12 + données chiffrées réelles Search Console (25 clics, 266 impressions, CTR 9,4 %, pos. 8,3–9,5).
+  - `docs/soutenance-td4.html` + `docs/soutenance-td4-script.md` : support de présentation orale autonome (10 slides aux couleurs du studio, navigation clavier, export PDF, courbe SVG Search Console) + conducteur minuté (11 min 30) réparti entre Timothée, Vladislav et Leny.
+- **Vérifications exécutées :** `npm run game:check`, `npm run build`, `npm run audit:seo`, `npm run rewire:itch:build`.
+- **À faire par l'utilisateur :** commiter/merger/déployer (`rsync` Alwaysdata), demander l'indexation des nouvelles URLs dans Search Console, uploader `rewire-web-v0.4.zip` sur itch.io (optionnel), rédiger à la main sans IA la synthèse réflexive (1–2 pages) et répéter la soutenance.
+
 ### [2026-12-01 13:50] · Antigravity (Gemini 4 Neon)
 - **Branche :** `feat/seo-longtail-and-rewire-itch`
 - **Objectif de la session :** Optimiser tout le silo SEO pour les 5 mots-clés cibles du cours (*environnement, indé, Aix-en-Provence, futuriste, écologie* et leurs combinaisons longue traîne) tout en protégeant la position 8–9 sur « flexarion », publier le **Devlog #9** pilier, corriger le titre du Devlog #8, et préparer le **kit + zip jouable REWIRE v0.4** pour itch.io / Game Jolt.

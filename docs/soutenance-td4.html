@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Soutenance TD4 — Flexarion Studio</title>
+    <style>
+      :root {
+        --night: #13262e;
+        --night-soft: #1b3440;
+        --stone: #efe6d2;
+        --chalk: #fbf7ee;
+        --water: #1fb5a8;
+        --water-dark: #0c776f;
+        --sun: #f0a43a;
+        --tile: #c4532f;
+        --ink: #16242b;
+        --muted: #51636b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #0d1a20;
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        overflow: hidden;
+      }
+
+      .deck {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 48px 64px 72px;
+        background: var(--chalk);
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      .slide.dark {
+        background: linear-gradient(135deg, var(--night) 0%, #183640 100%);
+        color: var(--chalk);
+      }
+
+      .slide.stone {
+        background: var(--stone);
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--water-dark);
+      }
+
+      .slide.dark .top-bar {
+        color: var(--water);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(31, 181, 168, 0.14);
+        color: var(--water-dark);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .slide.dark .badge {
+        background: rgba(31, 181, 168, 0.2);
+        color: #7ee8de;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+        line-height: 1.1;
+      }
+
+      h1 {
+        font-size: clamp(38px, 5.2vw, 68px);
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: clamp(28px, 3.4vw, 44px);
+        letter-spacing: -0.015em;
+        margin-bottom: 18px;
+      }
+
+      h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+
+      p,
+      li {
+        font-size: clamp(16px, 1.45vw, 20px);
+        line-height: 1.48;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 22px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid rgba(19, 38, 46, 0.12);
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 8px 24px rgba(19, 38, 46, 0.06);
+      }
+
+      .slide.dark .card {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+      }
+
+      .card.accent-water {
+        border-top: 5px solid var(--water);
+      }
+
+      .card.accent-sun {
+        border-top: 5px solid var(--sun);
+      }
+
+      .card.accent-tile {
+        border-top: 5px solid var(--tile);
+      }
+
+      .kpi {
+        text-align: center;
+        padding: 20px 16px;
+      }
+
+      .kpi .val {
+        font-size: clamp(32px, 3.6vw, 48px);
+        font-weight: 800;
+        color: var(--water-dark);
+        line-height: 1.05;
+      }
+
+      .slide.dark .kpi .val {
+        color: var(--sun);
+      }
+
+      .kpi .lbl {
+        margin-top: 6px;
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .slide.dark .kpi .lbl {
+        color: #cdd8dc;
+      }
+
+      .quote {
+        border-left: 5px solid var(--sun);
+        background: rgba(240, 164, 58, 0.12);
+        padding: 18px 22px;
+        border-radius: 0 12px 12px 0;
+        font-size: 19px;
+      }
+
+      .media-frame {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid rgba(19, 38, 46, 0.14);
+        background: var(--night);
+        aspect-ratio: 16 / 9;
+      }
+
+      .media-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .silo-box {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+        font-size: 15px;
+        line-height: 1.55;
+        background: var(--night);
+        color: #e9f3f2;
+        padding: 20px 24px;
+        border-radius: 14px;
+        white-space: pre;
+        overflow-x: auto;
+      }
+
+      .speaker-tag {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .slide.dark .speaker-tag {
+        color: #a9c0c8;
+      }
+
+      .controls {
+        position: fixed;
+        bottom: 18px;
+        right: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 20;
+        background: rgba(19, 38, 46, 0.88);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        backdrop-filter: blur(6px);
+      }
+
+      .controls button {
+        background: rgba(255, 255, 255, 0.14);
+        border: none;
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .controls button:hover {
+        background: var(--water);
+        color: var(--night);
+      }
+
+      .progress {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 5px;
+        background: var(--water);
+        transition: width 0.25s ease;
+        z-index: 25;
+      }
+
+      .chart-wrap {
+        background: #fff;
+        border-radius: 16px;
+        padding: 18px 22px;
+        border: 1px solid rgba(19, 38, 46, 0.12);
+      }
+
+      .small {
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .slide.dark .small {
+        color: #c2d4da;
+      }
+
+      @media print {
+        html,
+        body {
+          overflow: visible;
+          height: auto;
+          background: #fff;
+        }
+        .deck {
+          height: auto;
+        }
+        .slide {
+          position: relative;
+          display: flex !important;
+          width: 100vw;
+          height: 100vh;
+          page-break-after: always;
+          break-after: page;
+        }
+        .controls,
+        .progress {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" id="deck">
+      <!-- SLIDE 1 : TITRE -->
+      <section class="slide dark active">
+        <div class="top-bar">
+          <span>IUT d'Aix-Marseille · BUT Informatique 2e année</span>
+          <span class="badge">Soutenance TD4 · 10–12 min</span>
+        </div>
+        <div class="content">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <img
+                src="../public/images/flexarion-logo.svg"
+                alt="Logo Flexarion"
+                style="height: 64px; margin-bottom: 24px;"
+              />
+              <h1>Flexarion Studio</h1>
+              <p style="font-size: 24px; color: #cfe6e4; margin-top: 14px;">
+                Concours SEO, Plan de Communication &amp; Réseaux Sociaux à l'ère de l'IA
+              </p>
+              <p style="margin-top: 26px; font-size: 18px; color: var(--sun); font-weight: 700;">
+                https://flexarion.alwaysdata.net
+              </p>
+              <p class="small" style="margin-top: 18px;">
+                <strong>Timothée Béghin</strong> (Dev &amp; SEO) ·
+                <strong>Vladislav Dumont</strong> (Game Design) ·
+                <strong>Leny Rossines</strong> (Communication &amp; SMO)
+              </p>
+            </div>
+            <div class="media-frame">
+              <img src="../public/images/veridia-hero.jpg" alt="Veridia 2140 — Pays d'Aix" />
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 1 / 10 · Introduction (0:00 – 0:45)</div>
+      </section>
+
+      <!-- SLIDE 2 : IDENTITÉ & POSITIONNEMENT -->
+      <section class="slide">
+        <div class="top-bar">
+          <span>1. Identité &amp; Stratégie de Marque (CM1)</span>
+          <span class="badge">Solarpunk · Aix-en-Provence</span>
+        </div>
+        <div class="content">
+          <h2>Se démarquer par un univers local et des jeux réellement jouables</h2>
+          <div class="quote">
+            <strong>Positionnement :</strong> Pour les joueurs amateurs de stratégie et de SF écologique,
+            <strong>Flexarion</strong> est le studio indépendant d'<strong>Aix-en-Provence</strong> qui conçoit
+            des jeux de simulation lumineux et immédiatement jouables dans le navigateur
+            (<em>Veridia 2140</em>, <em>REWIRE</em>), à contre-courant des dystopies sombres sans prototype.
+          </div>
+          <div class="grid-2">
+            <div class="card accent-water">
+              <h3>Forces &amp; Opportunités</h3>
+              <ul>
+                <li><strong>2 jeux jouables</strong> en 1 clic (ordinateur &amp; mobile)</li>
+                <li>Ancrage provençal authentique (Sainte-Victoire, eau, mistral)</li>
+                <li>Stack Astro SSG rapide + <strong>9 devlogs</strong> publiés</li>
+                <li>Mot-clé <em>Flexarion</em> + longue traîne écologie/futuriste</li>
+              </ul>
+            </div>
+            <div class="card accent-tile">
+              <h3>Faiblesses &amp; Menaces maîtrisées</h3>
+              <ul>
+                <li>Notoriété initiale nulle &amp; budget 0 € (100 % organique)</li>
+                <li>Concurrence directe de la promo sur « Flexarion »</li>
+                <li>Sous-domaine Alwaysdata → signaux de marque renforcés (<code>WebSite</code>, <code>og:site_name</code>)</li>
+                <li>Transparence académique assumée (zéro faux prix / précommande)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 2 / 10 · Leny / Vladislav (0:45 – 2:00)</div>
+      </section>
+
+      <!-- SLIDE 3 : PERSONAS & PLATEFORMES -->
+      <section class="slide stone">
+        <div class="top-bar">
+          <span>2. Cibles &amp; Croisement Personas / Plateformes (CM1 &amp; CM3)</span>
+          <span class="badge">3 personas</span>
+        </div>
+        <div class="content">
+          <h2>Aller chercher chaque cible là où elle se trouve</h2>
+          <div class="grid-3">
+            <div class="card accent-water">
+              <h3>Lucas, 22 ans</h3>
+              <p class="small"><strong>Le Stratège Systémique</strong> · Étudiant tech</p>
+              <ul>
+                <li>Joue à <em>Mini Metro</em>, <em>Timberborn</em>, <em>Factorio</em></li>
+                <li>Veut tester le gameplay et lire les coulisses (Dijkstra, flux)</li>
+                <li><strong>Canaux :</strong> Site (<code>/jouer/</code>, Devlogs), itch.io, Game Jolt, GitHub</li>
+              </ul>
+            </div>
+            <div class="card accent-sun">
+              <h3>Clara, 27 ans</h3>
+              <p class="small"><strong>L'Exploratrice Solarpunk</strong> · Sensible à l'écologie</p>
+              <ul>
+                <li>Attirée par une DA lumineuse et des récits positifs</li>
+                <li>Aime participer aux choix créatifs en format court</li>
+                <li><strong>Canaux :</strong> Instagram (<code>@flexarion</code>), TikTok, YouTube Shorts</li>
+              </ul>
+            </div>
+            <div class="card accent-tile">
+              <h3>Romain, 31 ans</h3>
+              <p class="small"><strong>Curateur / Presse Indé</strong> · Veille jeux vidéo</p>
+              <ul>
+                <li>Cherche un pitch clair, un lien jouable et un dossier presse</li>
+                <li>Veut suivre les mises à jour sans friction</li>
+                <li><strong>Canaux :</strong> Page <code>/contact/</code>, X (<code>@FlexarionStudio</code>), Google</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 3 / 10 · Leny (2:00 – 3:00)</div>
+      </section>
+
+      <!-- SLIDE 4 : LES 2 JEUX JOUABLES -->
+      <section class="slide">
+        <div class="top-bar">
+          <span>3. Produit &amp; Contenu à Forte Valeur (E-E-A-T)</span>
+          <span class="badge">2 jeux gratuits navigateur</span>
+        </div>
+        <div class="content">
+          <h2>Du storytelling au concret : 2 prototypes complets en v0.4</h2>
+          <div class="grid-2">
+            <div class="card accent-water">
+              <div class="media-frame" style="margin-bottom: 14px;">
+                <img src="../public/images/jeu-reseau.jpg" alt="Gameplay Veridia 2140" />
+              </div>
+              <h3>Veridia 2140 (v0.4) — Jeu phare</h3>
+              <ul>
+                <li>Puzzle/stratégie hydrique temps réel en Pays d'Aix</li>
+                <li>Génération procédurale vérifiée par <strong>Dijkstra</strong></li>
+                <li><strong>Carte du jour</strong> (graine FNV-1a + partage de score) &amp; <strong>Mode Saison</strong></li>
+                <li>Archive transparente du 1er prototype sur <code>/jouer/ete-2140/</code></li>
+              </ul>
+            </div>
+            <div class="card accent-sun">
+              <div class="media-frame" style="margin-bottom: 14px;">
+                <img src="../public/images/rewire-hero.jpg" alt="REWIRE — Réseau électrique vert" />
+              </div>
+              <h3>REWIRE (v0.4) — Co-construit en Reels</h3>
+              <ul>
+                <li>Jeu incrémental &amp; réseau électrique 100 % vert (brutalisme → nature)</li>
+                <li>Monde évolutif <code>7×7 → 23×23</code>, goulots de câbles, smog, tech tree</li>
+                <li><strong>Volants d'inertie</strong> intégrés suite au Vote Épisode 1</li>
+                <li>Vote Épisode 2 ouvert (A/B/C) + archive itch.io prête</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 4 / 10 · Vladislav (3:00 – 4:15)</div>
+      </section>
+
+      <!-- SLIDE 5 : ARCHITECTURE SEO EN SILO -->
+      <section class="slide stone">
+        <div class="top-bar">
+          <span>4. Stratégie SEO Technique &amp; Architecture en Silo (CM2)</span>
+          <span class="badge">0 erreur · 0 avertissement</span>
+        </div>
+        <div class="content">
+          <h2>Un site conçu pour Google dès le premier commit</h2>
+          <div class="grid-2" style="align-items: center;">
+            <div class="silo-box">/  (Accueil — « Flexarion »)
+├── /studio/          Silo 1 : Équipe, Aix, IA
+├── /jeux/            Silo 2 : Produits &amp; Lore
+│   ├── /veridia-2140/ (+ /univers/)
+│   └── /rewire/
+├── /jouer/           Jeux live + /rewire/ + /ete-2140/
+├── /devlogs/         Silo 3 : 9 articles (16/11 → 01/12)
+└── /contact/         Kit presse &amp; /mentions-legales/</div>
+            <div class="card accent-water">
+              <h3>Optimisations techniques &amp; éditoriales</h3>
+              <ul>
+                <li><strong>Astro SSG</strong> : HTML statique pur, redirection 301 HTTPS, cache long</li>
+                <li><strong>Performance &amp; RGPD :</strong> WebP <code>640w/1280w</code>, <code>fetchpriority="high"</code>, polices WOFF2 locales (zéro Google Fonts)</li>
+                <li><strong>CI automatisée :</strong> script <code>audit-seo.mjs</code> vérifie chaque build (H1 unique, canonical, meta, JSON-LD, liens)</li>
+                <li><strong>Longue traîne :</strong> 5 mots-clés ciblés (<em>environnement, indé, Aix-en-Provence, futuriste, écologie</em>) + Devlog #9 pilier</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 5 / 10 · Timothée (4:15 – 5:30)</div>
+      </section>
+
+      <!-- SLIDE 6 : GEO & NETLINKING -->
+      <section class="slide">
+        <div class="top-bar">
+          <span>5. GEO &amp; Netlinking 100 % White Hat (CM2)</span>
+          <span class="badge">Schema.org · llms.txt · sameAs</span>
+        </div>
+        <div class="content">
+          <h2>Être compris par Google et citable par les moteurs IA</h2>
+          <div class="grid-2">
+            <div class="card accent-water">
+              <h3>GEO &amp; Données Structurées</h3>
+              <ul>
+                <li>Fichier <code>/llms.txt</code> à la racine résumant le studio et les 2 jeux</li>
+                <li><strong>JSON-LD Schema.org</strong> sur chaque page : <code>Organization</code>, <code>WebSite</code>, <code>VideoGame</code>, <code>BlogPosting</code>, <code>FAQPage</code>, <code>BreadcrumbList</code></li>
+                <li>Sections <strong>FAQ</strong> rédigées en langage naturel sur l'accueil et les pages jeux</li>
+                <li>Correction du nom de site sur Google (alignement <code>og:site_name</code> = <code>Flexarion</code>)</li>
+              </ul>
+            </div>
+            <div class="card accent-sun">
+              <h3>Indexation &amp; Netlinking Légitime</h3>
+              <ul>
+                <li>Mise en ligne anticipée le <strong>16/11</strong> sur <code>flexarion.alwaysdata.net</code></li>
+                <li>Soumission <code>sitemap-index.xml</code> dans <strong>Google Search Console</strong> + pings <strong>IndexNow</strong></li>
+                <li><strong>7 profils externes</strong> cohérents reliés en <code>sameAs</code> : itch.io, Game Jolt, YouTube, Instagram, TikTok, X, GitHub</li>
+                <li><strong>Éthique stricte :</strong> zéro Black Hat, zéro lien entre groupes, zéro backlink artificiel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 6 / 10 · Timothée (5:30 – 6:30)</div>
+      </section>
+
+      <!-- SLIDE 7 : SMO & COMMUNITY MANAGEMENT -->
+      <section class="slide stone">
+        <div class="top-bar">
+          <span>6. Stratégie Réseaux Sociaux, SMO &amp; Community Management (CM3)</span>
+          <span class="badge">Boucle Vidéo → Vote → Jeu</span>
+        </div>
+        <div class="content">
+          <h2>Des formats adaptés à chaque réseau et une vraie boucle participative</h2>
+          <div class="grid-3">
+            <div class="card accent-sun">
+              <h3>Instagram &amp; TikTok</h3>
+              <ul>
+                <li><code>@flexarion</code> actif + <code>@flexarion.official</code> en compte bouclier (anti-cannibalisation)</li>
+                <li><code>@flexarion_studio</code> sur TikTok : Reels 9:16 avec voix off</li>
+                <li>Contenu pensé pour le vertical court, pas de copier-coller brut</li>
+              </ul>
+            </div>
+            <div class="card accent-water">
+              <h3>Plateformes Jeux &amp; Vidéo</h3>
+              <ul>
+                <li><strong>itch.io</strong> &amp; <strong>Game Jolt</strong> : builds jouables + devlogs croisés</li>
+                <li><strong>YouTube</strong> : vidéos 16:9 / Shorts indexables sur « Flexarion »</li>
+                <li><strong>X</strong> (<code>@FlexarionStudio</code>) : annonces courtes &amp; veille indé</li>
+              </ul>
+            </div>
+            <div class="card accent-tile">
+              <h3>Animation &amp; Modération</h3>
+              <ul>
+                <li><strong>Ép. 1 REWIRE :</strong> vote stockage gravitaire vs volants d'inertie → <strong>intégré en v0.4</strong></li>
+                <li><strong>Ép. 2 REWIRE :</strong> passage en vote A/B/C pour faciliter les commentaires</li>
+                <li>Réponses et voix de marque <strong>100 % humaines</strong> (règle CM3)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 7 / 10 · Leny (6:30 – 7:45)</div>
+      </section>
+
+      <!-- SLIDE 8 : RÉSULTATS SEARCH CONSOLE -->
+      <section class="slide">
+        <div class="top-bar">
+          <span>7. Résultats Mesurés (Google Search Console · 16/11 → 01/12/2026)</span>
+          <span class="badge">1re page Google</span>
+        </div>
+        <div class="content">
+          <h2>Une progression régulière et un retour en 1re page Google</h2>
+          <div class="grid-4">
+            <div class="card kpi">
+              <div class="val">8,3 – 9,5</div>
+              <div class="lbl">Position récente (26–29/11)</div>
+            </div>
+            <div class="card kpi">
+              <div class="val">25</div>
+              <div class="lbl">Clics organiques</div>
+            </div>
+            <div class="card kpi">
+              <div class="val">266</div>
+              <div class="lbl">Impressions (« flexarion »)</div>
+            </div>
+            <div class="card kpi">
+              <div class="val">9,4 %</div>
+              <div class="lbl">CTR moyen · 15 pages</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <p class="small" style="margin: 0 0 8px;">
+              <strong>Évolution des impressions cumulées sur « flexarion » (exports Google Search Console)</strong>
+            </p>
+            <svg viewBox="0 0 760 155" width="100%" height="145" role="img" aria-label="Courbe des impressions Search Console">
+              <line x1="55" y1="20" x2="720" y2="20" stroke="#e3e9eb" />
+              <line x1="55" y1="70" x2="720" y2="70" stroke="#e3e9eb" />
+              <line x1="55" y1="120" x2="720" y2="120" stroke="#c8d4d8" />
+              <text x="12" y="25" font-size="12" fill="#51636b">300</text>
+              <text x="12" y="75" font-size="12" fill="#51636b">150</text>
+              <text x="26" y="124" font-size="12" fill="#51636b">0</text>
+              <polyline
+                fill="none"
+                stroke="#0c776f"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                points="75,98 205,89 335,77 465,52 595,37 705,31"
+              />
+              <circle cx="75" cy="98" r="6" fill="#1fb5a8" />
+              <circle cx="205" cy="89" r="6" fill="#1fb5a8" />
+              <circle cx="335" cy="77" r="6" fill="#1fb5a8" />
+              <circle cx="465" cy="52" r="6" fill="#1fb5a8" />
+              <circle cx="595" cy="37" r="6" fill="#1fb5a8" />
+              <circle cx="705" cy="31" r="7" fill="#f0a43a" stroke="#13262e" stroke-width="2" />
+              <text x="58" y="142" font-size="12" fill="#51636b">20/11 (67)</text>
+              <text x="186" y="142" font-size="12" fill="#51636b">21/11 (93)</text>
+              <text x="312" y="142" font-size="12" fill="#51636b">24/11 (130)</text>
+              <text x="442" y="142" font-size="12" fill="#51636b">27/11 (203)</text>
+              <text x="572" y="142" font-size="12" fill="#51636b">30/11 (249)</text>
+              <text x="676" y="142" font-size="12" font-weight="700" fill="#13262e">01/12 (266)</text>
+            </svg>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 8 / 10 · Timothée (7:45 – 8:45)</div>
+      </section>
+
+      <!-- SLIDE 9 : DÉMO LIVE -->
+      <section class="slide dark">
+        <div class="top-bar">
+          <span>8. Démonstration en Direct</span>
+          <span class="badge">Live · 1 min 30</span>
+        </div>
+        <div class="content" style="align-items: center; text-align: center;">
+          <h1>Passage en direct</h1>
+          <p style="font-size: 24px; color: var(--sun); font-weight: 700; margin-top: 8px;">
+            https://flexarion.alwaysdata.net
+          </p>
+          <div class="grid-3" style="width: 100%; margin-top: 24px; text-align: left;">
+            <div class="card">
+              <h3>1. Recherche Google</h3>
+              <p class="small">Vérification en direct de la position sur « Flexarion » + affichage du site.</p>
+            </div>
+            <div class="card">
+              <h3>2. Site &amp; Devlogs</h3>
+              <p class="small">Panorama SVG interactif, page Studio, silo des 9 devlogs et <code>/llms.txt</code>.</p>
+            </div>
+            <div class="card">
+              <h3>3. Gameplay Live</h3>
+              <p class="small">30 secondes sur <em>Veridia 2140</em> (<code>/jouer/</code>) ou <em>REWIRE</em> (<code>/jouer/rewire/</code>).</p>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-tag">Slide 9 / 10 · Timothée &amp; Vladislav (8:45 – 10:15)</div>
+      </section>
+
+      <!-- SLIDE 10 : USAGE DE L'IA & BILAN -->
+      <section class="slide stone">
+        <div class="top-bar">
+          <span>9. Usage Documenté de l'IA &amp; Bilan Critique</span>
+          <span class="badge">Journal tenu à jour · Synthèse 100 % humaine</span>
+        </div>
+        <div class="content">
+          <h2>Ce que notre journal d'usage montre (et notre recul humain)</h2>
+          <div class="grid-2">
+            <div class="card accent-water">
+              <h3>Traçabilité factuelle (<code>journal-usage-ia.md</code>)</h3>
+              <ul>
+                <li><strong>Outils utilisés :</strong> Gemini 4, Claude Opus 5.5, ElevenLabs (voix off Reels), génération d'images</li>
+                <li><strong>22 entrées datées</strong> du 16/11 au 01/12 + passation complète dans <code>AI_HANDOFF.md</code></li>
+                <li><strong>Garde-fous humains appliqués :</strong> suppression d'un faux prix JSON-LD, refonte v2 anti-« AI slop », équilibrage par playtests réels, retrait de faux retours joueurs</li>
+              </ul>
+            </div>
+            <div class="card accent-sun">
+              <h3>Notre regard critique (Synthèse 100 % humaine)</h3>
+              <p>
+                <em>Points clés présentés à l'oral par le groupe à partir de notre synthèse réflexive rédigée sans IA :</em>
+              </p>
+              <ul>
+                <li>Ce que l'IA a réellement accéléré dans notre projet</li>
+                <li>Les erreurs ou limites concrètes rencontrées</li>
+                <li>Ce que nous retenons pour notre future pratique de développeurs</li>
+              </ul>
+            </div>
+          </div>
+          <p style="text-align: center; font-weight: 700; margin-top: 8px;">
+            Merci de votre attention — Questions ?
+          </p>
+        </div>
+        <div class="speaker-tag">Slide 10 / 10 · Tous les 3 (10:15 – 11:30)</div>
+      </section>
+    </main>
+
+    <div class="progress" id="progress"></div>
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Slide précédente">←</button>
+      <span id="counter">1 / 10</span>
+      <button type="button" id="next" aria-label="Slide suivante">→</button>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const progress = document.getElementById("progress");
+      let idx = 0;
+
+      function show(n) {
+        idx = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        counter.textContent = `${idx + 1} / ${slides.length}`;
+        progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      }
+
+      document.getElementById("prev").addEventListener("click", () => show(idx - 1));
+      document.getElementById("next").addEventListener("click", () => show(idx + 1));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          show(idx + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          show(idx - 1);
+        } else if (e.key === "Home") {
+          show(0);
+        } else if (e.key === "End") {
+          show(slides.length - 1);
+        }
+      });
+
+      show(0);
+    </script>
+  </body>
+</html>
