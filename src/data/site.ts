@@ -53,7 +53,7 @@ export function buildOrganizationSchema(siteOrigin: string) {
     },
     image: `${siteOrigin}/images/veridia-hero.jpg`,
     description:
-      "Flexarion est un studio de développement de jeux vidéo indépendant basé à Aix-en-Provence, spécialisé dans la science-fiction Solarpunk et les jeux de stratégie systémiques comme Veridia 2140.",
+      "Flexarion est un studio indépendant de jeux vidéo futuristes et écologiques basé à Aix-en-Provence, centré sur l'environnement avec Veridia 2140 et REWIRE.",
     foundingDate: STUDIO.foundedYear,
     foundingLocation: {
       "@type": "Place",
@@ -67,11 +67,14 @@ export function buildOrganizationSchema(siteOrigin: string) {
     },
     areaServed: "FR",
     knowsAbout: [
-      "Développement de jeux vidéo",
+      "Jeu vidéo indépendant",
+      "Écologie",
+      "Environnement",
+      "Jeu futuriste",
       "Science-fiction",
       "Solarpunk",
-      "City-builder",
-      "Simulation systémique",
+      "Aix-en-Provence",
+      "Transition énergétique",
     ],
     sameAs: [STUDIO.instagramMain, STUDIO.youtube, STUDIO.x, STUDIO.tiktok, STUDIO.itch, STUDIO.gamejolt, STUDIO.githubRepo],
   };

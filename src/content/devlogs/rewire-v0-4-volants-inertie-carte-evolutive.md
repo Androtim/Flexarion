@@ -1,6 +1,6 @@
 ---
 title: "Devlog #8 : REWIRE v0.4, volants d'inertie et carte qui s'agrandit"
-seoTitle: "Devlog #8 : REWIRE v0.4, volants d'inertie et monde 23×23 | Flexarion"
+seoTitle: "Devlog #8 : REWIRE v0.4, volants d'inertie et 23×23 | Flexarion"
 description: "L'Option B (volants d'inertie) remporte le Vote Épisode 1 et entre dans REWIRE v0.4, avec une carte évolutive de 7×7 à 23×23 et un nouveau vote A/B/C."
 pubDate: 2026-11-30
 author: "Équipe Flexarion"
