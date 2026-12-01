@@ -45,6 +45,7 @@ html {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -53,6 +54,7 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--limestone);
+  overflow-x: clip;
 }
 
 main {
@@ -95,15 +97,16 @@ h3 {
   margin: 0 0 0.6em;
   color: inherit;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  font-size: clamp(2rem, 6vw, 5.2rem);
   font-weight: 800;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-size: clamp(1.55rem, 3.6vw, 3rem);
 }
 
 h3 {
@@ -293,7 +296,7 @@ a.btn-water:hover {
   background: var(--limestone);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -303,12 +306,18 @@ a.btn-water:hover {
   .nav-scroll {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin-inline: -0.5rem;
+    padding-bottom: 0.15rem;
   }
 
   .nav-scroll::-webkit-scrollbar {
     display: none;
+  }
+
+  .nav a {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.94rem;
   }
 }
 
@@ -492,7 +501,7 @@ a.btn-water:hover {
 }
 
 .page-head h1 {
-  font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+  font-size: clamp(1.85rem, 5vw, 4.2rem);
   max-width: 18ch;
 }
 
@@ -594,7 +603,7 @@ a.btn-water:hover {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: 1rem;
   margin: 2rem 0 0;
   padding: 0;
@@ -801,7 +810,7 @@ a.btn-water:hover {
 }
 
 .article-head h1 {
-  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-size: clamp(1.75rem, 4.6vw, 3.6rem);
   max-width: 22ch;
 }
 
@@ -827,6 +836,14 @@ a.btn-water:hover {
 .prose {
   max-width: 68ch;
   font-size: 1.05rem;
+  overflow-wrap: break-word;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
 }
 
 .prose h2 {
@@ -943,9 +960,49 @@ a.btn-water:hover {
   gap: 0.75rem;
 }
 
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 760px) {
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    width: min(100% - 1.5rem, var(--max));
+  }
+
+  .hero-text h1,
+  .page-head h1,
+  .article-head h1 {
+    max-width: none;
+  }
+
+  .btn {
+    padding: 0.72rem 1.15rem;
+    font-size: 0.94rem;
+    justify-content: center;
+  }
+
+  .actions {
+    gap: 0.6rem;
+  }
+
+  .card {
+    padding: 1.15rem;
+  }
+
+  .takeaways {
+    padding: 1rem 1.1rem;
   }
 }
 
