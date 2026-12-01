@@ -52,8 +52,11 @@ export function bootRewire(root: HTMLElement): void {
 
   function cellAt(ev: PointerEvent): { x: number; y: number } | null {
     const r = canvas!.getBoundingClientRect();
-    const vx = Math.floor((ev.clientX - r.left) / view.cellSize);
-    const vy = Math.floor((ev.clientY - r.top) / view.cellSize);
+    if (r.width <= 0 || r.height <= 0) return null;
+    const scaleX = canvasCssSize / r.width;
+    const scaleY = canvasCssSize / r.height;
+    const vx = Math.floor(((ev.clientX - r.left) * scaleX) / view.cellSize);
+    const vy = Math.floor(((ev.clientY - r.top) * scaleY) / view.cellSize);
     if (vx < 0 || vy < 0 || vx >= view.span || vy >= view.span) return null;
     return { x: view.minX + vx, y: view.minY + vy };
   }
