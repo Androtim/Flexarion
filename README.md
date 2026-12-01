@@ -1,19 +1,20 @@
-# Flexarion Studio — Site Officiel, Stratégie Digitale & Concours SEO
+# Flexarion — Studio de jeux vidéo indépendants écologiques et futuristes (Aix-en-Provence)
 
 [![SEO & Build CI](https://github.com/Androtim/Flexarion/actions/workflows/ci-seo.yml/badge.svg)](https://github.com/Androtim/Flexarion/actions/workflows/ci-seo.yml)
 
-> **Studio de développement de jeux vidéo indépendant · Science-Fiction Solarpunk · Aix-en-Provence**  
-> Projet réalisé dans le cadre du module *Plan de communication & webmarketing à l'ère de l'IA* (BUT Informatique 2e année — IUT d'Aix-Marseille).
+> **Studio de jeux vidéo indé · Écologie, Environnement & Science-Fiction futuriste · Aix-en-Provence**  
+> Projet réalisé par **Timothée Béghin, Vladislav Dumont et Leny Rossines** (BUT Informatique — IUT d'Aix-Marseille).
 
-**Site officiel : [flexarion.alwaysdata.net](https://flexarion.alwaysdata.net)** · [Jouer à Veridia 2140](https://flexarion.alwaysdata.net/jouer/) · [Instagram](https://www.instagram.com/flexarion/) · [TikTok](https://www.tiktok.com/@flexarion_studio) · [YouTube](https://www.youtube.com/channel/UCBPnOAYTH0rcCcjEtnBVk-Q) · [X](https://x.com/FlexarionStudio) · [itch.io](https://flexarion-studio.itch.io/)
+**Site officiel : [flexarion.alwaysdata.net](https://flexarion.alwaysdata.net)** · [Jouer à Veridia 2140](https://flexarion.alwaysdata.net/jouer/) · [Jouer à REWIRE](https://flexarion.alwaysdata.net/jouer/rewire/) · [Instagram](https://www.instagram.com/flexarion/) · [TikTok](https://www.tiktok.com/@flexarion_studio) · [YouTube](https://www.youtube.com/channel/UCBPnOAYTH0rcCcjEtnBVk-Q) · [X](https://x.com/FlexarionStudio) · [itch.io](https://flexarion-studio.itch.io/) · [Game Jolt](https://gamejolt.com/games/veridia/1120816)
 
 ---
 
-## Le Studio & Le Jeu Phare
+## Le Studio & Nos Deux Jeux Indépendants Écologiques
 
-- **Nom du studio :** Flexarion (Aix-en-Provence, France)
-- **Jeu phare :** **VERIDIA 2140** — City-builder & stratégie éco-futuriste (*Solarpunk méditerranéen*) autour de dômes autonomes et réseaux mycéliens en Provence.
-- **Compte Instagram principal :** [@flexarion](https://www.instagram.com/flexarion/) *(compte de redirection : `@flexarion.official`)*
+- **Studio :** **Flexarion** (Aix-en-Provence, France) — jeux vidéo indépendants futuristes centrés sur **l'écologie** et **l'environnement**.
+- **Jeu #1 — [Veridia 2140](https://flexarion.alwaysdata.net/jeux/veridia-2140/) (v0.4) :** jeu futuriste gratuit situé à **Aix-en-Provence** en 2140 (viaducs, partage de l'eau, carte du jour et mode saison).
+- **Jeu #2 — [REWIRE](https://flexarion.alwaysdata.net/jeux/rewire/) (v0.4) :** jeu indépendant écologique et futuriste 100 % centré sur **l'électricité verte** (carte évolutive 7×7 → 23×23, goulots de câbles, volants d'inertie élus par la communauté et renaturation du béton brutaliste).
+- **Équipe :** Timothée Béghin (gestion des comptes & développement), Vladislav Dumont (conception de jeux), Leny Rossines (promotion du studio).
 
 ---
 
