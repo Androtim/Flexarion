@@ -156,7 +156,7 @@ strong {
   color: #fff;
 }
 
-.block-dusk a {
+.block-dusk a:not(.btn) {
   color: var(--sun);
 }
 
@@ -183,32 +183,38 @@ strong {
   transform: translateY(-1px);
 }
 
-.btn-sun {
+.btn-sun,
+a.btn-sun {
   background: var(--sun);
   color: var(--dusk);
 }
 
-.btn-sun:hover {
+.btn-sun:hover,
+a.btn-sun:hover {
   background: #f6b65c;
   color: var(--dusk);
 }
 
-.btn-ghost {
+.btn-ghost,
+a.btn-ghost {
   border-color: currentColor;
   color: inherit;
 }
 
-.btn-ghost:hover {
+.btn-ghost:hover,
+a.btn-ghost:hover {
   color: inherit;
   background: rgba(255, 255, 255, 0.08);
 }
 
-.btn-water {
+.btn-water,
+a.btn-water {
   background: var(--water-deep);
   color: #fff;
 }
 
-.btn-water:hover {
+.btn-water:hover,
+a.btn-water:hover {
   background: #0a645d;
   color: #fff;
 }
