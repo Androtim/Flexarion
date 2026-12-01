@@ -50,6 +50,14 @@ Chaque agent IA intervenant sur ce projet (depuis n'importe quel PC ou outil) do
 
 ## Historique des Interventions IA
 
+### [2026-12-01 14:26] · Antigravity (Gemini 4 Neon)
+- **Branche :** `feat/wikipedia-entity-signal`
+- **Objectif de la session :** Citer l'article Wikipédia `https://fr.wikipedia.org/wiki/Flexarion` (publié et vérifié HTTP 200) sur le site et dans les signaux d'entité (`Organization.sameAs`, `llms.txt`) pour renforcer le SEO / Knowledge Graph.
+- **Ce qui a été fait :**
+  - `src/data/site.ts` : ajout de `STUDIO.wikipedia` et intégration en tête de `Organization.sameAs`.
+  - `src/layouts/BaseLayout.astro`, `src/pages/studio.astro`, `src/pages/contact.astro`, `public/llms.txt` : ajout du lien vers l'article Wikipédia dans le pied de page, la page Studio, Contact/Presse et `llms.txt`.
+- **Vérifications exécutées :** `npm run build`, `npm run audit:seo`, déploiement `rsync` Alwaysdata, `npm run indexnow`.
+
 ### [2026-12-01 14:12] · Antigravity (Gemini 4 Neon)
 - **Branche :** `feat/seo-longtail-and-rewire-itch`
 - **Objectif de la session :** Finaliser tous les livrables documentaires et de soutenance TD4 autorisés à l'IA (en laissant la synthèse réflexive 100 % humaine) à partir des données réelles Search Console du 01/12.
