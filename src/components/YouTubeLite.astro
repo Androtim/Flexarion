@@ -37,7 +37,10 @@ const schema = {
   </button>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </div>
-<p class="yt-note">La vidéo n'est chargée depuis YouTube qu'au clic. <a href="/mentions-legales/#donnees">En savoir plus</a></p>
+<p class="yt-note">
+  <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">Regarder la vidéo sur YouTube</a>
+  {" · "}La vidéo n'est chargée depuis YouTube qu'au clic (<a href="/mentions-legales/#donnees">en savoir plus</a>).
+</p>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-yt]").forEach((box) => {

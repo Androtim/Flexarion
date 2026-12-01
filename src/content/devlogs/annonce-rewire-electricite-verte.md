@@ -29,7 +29,7 @@ Dans *Veridia 2140*, tout tournait autour de l'eau et des viaducs du Pays d'Aix.
 
 ## Un développement ouvert par Reels interactifs
 
-Nous avions mis en pause le format de votes sur *Veridia 2140* faute de temps pour tout mener de front. Nous reprenons cette idée proprement **dès le premier jour sur REWIRE**, autour d'une série de **Reels interactifs** sur Instagram, TikTok et YouTube Shorts.
+Nous avions mis en pause le format de votes sur *Veridia 2140* faute de temps pour tout mener de front. Nous reprenons cette idée proprement **dès le premier jour sur REWIRE**, autour d'une série de **Reels interactifs** sur [Instagram](https://www.instagram.com/flexarion/), [TikTok](https://www.tiktok.com/@flexarion_studio) et [YouTube Shorts](https://www.youtube.com/channel/UCBPnOAYTH0rcCcjEtnBVk-Q).
 
 Pour l'épisode pilote, nous lançons un premier vote sur la mécanique de stockage :
 
