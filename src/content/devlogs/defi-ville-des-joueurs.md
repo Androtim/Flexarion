@@ -21,7 +21,7 @@ Veridia 2140 est jouable depuis quelques jours. Maintenant, on veut que ce soien
 
 ## Le principe
 
-1. **On publie une vidéo de vote** sur TikTok ([@flexarion_studio](https://www.tiktok.com/@flexarion_studio)), Instagram ([@flexarion](https://www.instagram.com/flexarion/)) et YouTube Shorts.
+1. **On publie une vidéo de vote** sur TikTok ([@flexarion_studio](https://www.tiktok.com/@flexarion_studio)), Instagram ([@flexarion](https://www.instagram.com/flexarion/)) et [YouTube Shorts](https://www.youtube.com/channel/UCBPnOAYTH0rcCcjEtnBVk-Q).
 2. **Vous proposez une idée en commentaire.**
 3. **Deux jours plus tard, le commentaire le plus aimé gagne.** Nous l'ajoutons au jeu, le numéro de version augmente, et l'ajout apparaît sur [la page Jouer](/jouer/), avec votre pseudo si vous êtes d'accord.
 
