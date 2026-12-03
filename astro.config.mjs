@@ -12,6 +12,7 @@ export default defineConfig({
     sitemap({
       // Les versions embarquées (itch.io / Game Jolt) ne sont pas des pages à indexer.
       filter: (page) => !page.includes("/jouer/embed/") && !page.includes("/jouer/rewire-embed/"),
+      lastmod: new Date(),
       i18n: {
         defaultLocale: "fr",
         locales: {
