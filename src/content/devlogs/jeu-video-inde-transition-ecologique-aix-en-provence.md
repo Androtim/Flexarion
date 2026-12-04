@@ -1,6 +1,6 @@
 ---
 title: "Devlog #10 : Jeu vidéo indé et transition écologique à Aix-en-Provence"
-seoTitle: "Jeu vidéo indé & transition écologique à Aix-en-Provence | Flexarion"
+seoTitle: "Jeu vidéo indé et transition écologique à Aix | Flexarion"
 description: "Comment nos jeux vidéo indépendants créés à Aix-en-Provence (Veridia 2140 et REWIRE) traduisent la transition écologique et l'écologie en gameplay futuriste."
 pubDate: 2026-12-04
 author: "Équipe Flexarion"
